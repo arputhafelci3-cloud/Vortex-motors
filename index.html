@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX Motors | Unleash the Force</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-surface: #121215;
+      --bg-card: #18181c;
+      --text-light: #ffffff;
+      --text-muted: #a1a1aa;
+      --accent-blue: #1c69d4;
+      --accent-blue-hover: #0653b6;
+      --border: rgba(255, 255, 255, 0.1);
+      --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav.scrolled {
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(14px);
+      padding: 0.75rem 5%;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(28, 105, 212, 0.35));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent-blue); }
+
+    .nav-btn {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--text-light);
+      background: transparent;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: var(--text-light);
+      color: var(--bg-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), rgba(9, 9, 11, 0.92)),
+                  url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 5% 8%;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      animation: fadeUp 0.9s ease-out;
+    }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title strong { font-weight: 700; }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: #d4d4d8;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: var(--text-light);
+      padding: 0.95rem 2.2rem;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      padding: 0.95rem 2.2rem;
+      border: 1px solid var(--text-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--text-light);
+      color: var(--bg-dark);
+    }
+
+    /* Sections */
+    .section { padding: 5.5rem 5%; }
+
+    .section-header { margin-bottom: 3rem; }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Models Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .card-img-wrap {
+      overflow: hidden;
+      height: 240px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover img { transform: scale(1.06); }
+
+    .card-body { padding: 1.6rem; }
+
+    .card-tag {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin: 0.35rem 0 0.8rem;
+    }
+
+    .card-specs {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .card-specs strong {
+      display: block;
+      color: var(--text-light);
+      font-size: 0.98rem;
+    }
+
+    /* Interactive Configurator */
+    .configurator {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .config-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .config-preview {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .config-preview img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.4s ease;
+    }
+
+    .color-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .swatch {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      outline: 2px solid rgba(255, 255, 255, 0.2);
+      outline-offset: 2px;
+    }
+
+    .swatch.active {
+      outline-color: var(--accent-blue);
+      transform: scale(1.1);
+    }
+
+    .config-price {
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .config-price span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 460px;
+      padding: 2.2rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .form-success {
+      display: none;
+      color: #4ade80;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-light);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-brand img {
+      height: 28px;
+      width: auto;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .config-layout { grid-template-columns: 1fr; }
+      .config-preview img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="VORTEX Motors Logo">
+      <span>VORTEX</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#models">Models</a></li>
+      <li><a href="#configurator">Configure</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+    <button class="nav-btn" onclick="openModal()">Book Test Drive</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-subtitle">Unleash the Force</div>
+      <h1 class="hero-title">THE <strong>VORTEX M4</strong></h1>
+      <p class="hero-desc">Lightweight carbon engineering meets razor-sharp precision. Built for the track, refined for every street.</p>
+      <div class="btn-group">
+        <a href="#configurator" class="btn-primary">Build Yours</a>
+        <a href="#models" class="btn-outline">Explore Lineup</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Models Showcase -->
+  <section class="section" id="models">
+    <div class="section-header">
+      <h2>Featured Lineup</h2>
+      <p>Precision-engineered VORTEX machines built for the road ahead.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80" alt="VORTEX M4 Competition">
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Performance Coupe</div>
+          <h3 class="card-title">VORTEX M4 Competition</h3>
+          <div class="card-specs">
+            <div><strong>503 hp</strong>Power</div>
+            <div><strong>3.4 s</strong>0–60 mph</div>
+            <div><strong>$78,600</strong>Starting</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=900&q=80" alt="VORTEX i5 M60">
+        </div>
+        <div class="card-body">
+          <div class="card-tag">All-Electric Sedan</div>
+          <h3 class="card-title">VORTEX i5 M60</h3>
+          <div class="card-specs">
+            <div><strong>593 hp</strong>Power</div>
+            <div><strong>3.7 s</strong>0–60 mph</div>
+            <div><strong>$84,100</strong>Starting</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=900&q=80" alt="VORTEX X6 M60i">
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Sports Activity Vehicle</div>
+          <h3 class="card-title">VORTEX X6 M60i</h3>
+          <div class="card-specs">
+            <div><strong>523 hp</strong>Power</div>
+            <div><strong>4.2 s</strong>0–60 mph</div>
+            <div><strong>$93,600</strong>Starting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Configurator -->
+  <section class="section configurator" id="configurator">
+    <div class="section-header">
+      <h2>Configure Your Finish</h2>
+      <p>Select an exterior paint finish to customize your VORTEX M4 Competition.</p>
+    </div>
+
+    <div class="config-layout">
+      <div class="config-preview">
+        <img id="configImg" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=85" alt="Configured VORTEX Car">
+        <div class="color-badge" id="colorName">Alpine White</div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.6rem; font-weight: 400;">VORTEX M4 Competition Coupe</h3>
+        <p style="color: var(--text-muted); margin-top: 0.4rem;">Choose your signature metallic or solid finish:</p>
+
+        <div class="swatches">
+          <button class="swatch active" style="background: #f4f4f5;" onclick="setPaint(this, 'Alpine White', 78600, 'none')" title="Alpine White"></button>
+          <button class="swatch" style="background: #18181b;" onclick="setPaint(this, 'Black Sapphire Metallic', 79250, 'brightness(0.72) contrast(1.15)')" title="Black Sapphire Metallic"></button>
+          <button class="swatch" style="background: #1d4ed8;" onclick="setPaint(this, 'Vortex Electric Blue', 79250, 'hue-rotate(190deg) saturate(1.35)')" title="Vortex Electric Blue"></button>
+          <button class="swatch" style="background: #b91c1c;" onclick="setPaint(this, 'Crimson Blade Metallic', 79800, 'hue-rotate(330deg) saturate(1.35)')" title="Crimson Blade Metallic"></button>
+        </div>
+
+        <div class="config-price" id="configPrice">$78,600 <span>Estimated MSRP</span></div>
+        <button class="btn-primary" onclick="openModal()">Reserve This Build</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Drive Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Schedule a VORTEX Test Drive</h3>
+      <form id="testDriveForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Model</label>
+          <select>
+            <option>VORTEX M4 Competition</option>
+            <option>VORTEX i5 M60</option>
+            <option>VORTEX X6 M60i</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Confirm Request</button>
+        <div class="form-success" id="formSuccess">Your test drive request has been received. A VORTEX specialist will contact you shortly!</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-brand">
+      <img src="logo.png" alt="VORTEX Logo">
+      <span>&copy; 2026 VORTEX Motors</span>
+    </div>
+    <div>Privacy Policy &bull; Terms of Use &bull; Dealers</div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    function setPaint(btn, name, price, filter) {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('colorName').textContent = name;
+      document.getElementById('configPrice').innerHTML = `$${price.toLocaleString()} <span>Estimated MSRP</span>`;
+      document.getElementById('configImg').style.filter = filter;
+    }
+
+    const modal = document.getElementById('modalOverlay');
+    function openModal() {
+      modal.classList.add('open');
+      document.getElementById('formSuccess').style.display = 'none';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
